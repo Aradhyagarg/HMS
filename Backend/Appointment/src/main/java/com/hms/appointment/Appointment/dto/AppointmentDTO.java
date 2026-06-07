@@ -1,0 +1,28 @@
+package com.hms.appointment.Appointment.dto;
+
+import java.time.LocalDateTime;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hms.appointment.Appointment.entity.Appointment;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class AppointmentDTO {
+    private Long id;
+    private Long patientId;
+    private Long doctorId;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS")
+    private LocalDateTime appointmentTime;
+    private Status status;
+    private String reason;
+    private String notes;
+
+    public Appointment toEntity(){
+        return new Appointment(this.id, this.patientId, this.doctorId, this.appointmentTime, this.status, this.reason, this.notes);
+    }
+}
